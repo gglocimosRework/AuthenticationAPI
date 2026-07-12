@@ -70,7 +70,7 @@ Create and configure an appsettings.Development.json file in the root directory 
 3. Running Migrations & Executing the App
 To initialize the local SQLite database (app.db) and start the application, run the following commands in your terminal:
 
-```powershell
+```shell
 dotnet ef database update
 dotnet run
 
@@ -86,7 +86,7 @@ dotnet run
 
  When testing protected routes (POST, PUT, DELETE), make sure to generate a JWT Token from your Auth0 dashboard and include it in the request Authorization header:
 
-```
+```http
 ### HTTP
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 ```
