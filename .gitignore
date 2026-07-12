@@ -1,0 +1,11 @@
+# Pastas de compilação do .NET
+bin/
+obj/
+
+# Arquivo de Banco de Dados Local do SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Arquivo de configurações locais (caso tenha segredos locais)
+appsettings.Development.json
