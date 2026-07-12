@@ -50,7 +50,7 @@ cd AuthenticationAPI
 
 Create and configure an appsettings.Development.json file in the root directory with your Auth0 credentials:
 
-```
+```json
 
 {
   "Logging": {
@@ -70,7 +70,7 @@ Create and configure an appsettings.Development.json file in the root directory 
 3. Running Migrations & Executing the App
 To initialize the local SQLite database (app.db) and start the application, run the following commands in your terminal:
 
-```bash
+```cmd
 dotnet ef database update
 dotnet run
 
