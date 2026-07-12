@@ -43,10 +43,15 @@ The API is designed to separate public scopes (allowing customers to browse the 
 ### 2. Initial Setup
 Clone the repository to your local machine and navigate to the root folder:
 ```bash
-git clone [https://github.com/gglocimosRework/AuthenticationAPI.git](https://github.com/gglocimosRework/AuthenticationAPI.git)
+git clone https://github.com/gglocimosRework/AuthenticationAPI.git
 cd AuthenticationAPI
 
+```
+
 Create and configure an appsettings.Development.json file in the root directory with your Auth0 credentials:
+
+```
+
 {
   "Logging": {
     "LogLevel": {
@@ -59,7 +64,8 @@ Create and configure an appsettings.Development.json file in the root directory 
     "Audience": "https://your-api-audience"
   }
 }
----
+
+```
 
 3. Running Migrations & Executing the App
 To initialize the local SQLite database (app.db) and start the application, run the following commands in your terminal:
@@ -68,12 +74,19 @@ To initialize the local SQLite database (app.db) and start the application, run 
 dotnet ef database update
 dotnet run
 
+```
+
 ---
 
+
+
 ### Testing the API
+
  Endpoints can be easily tested and validated directly within VS Code using the integrated test file included in this project: AuthenticationAPI.http.
 
  When testing protected routes (POST, PUT, DELETE), make sure to generate a JWT Token from your Auth0 dashboard and include it in the request Authorization header:
 
+```
 ### HTTP
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
+```
