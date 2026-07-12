@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddOpenApi();
 
-// 1. Configura a autenticação com o Auth0
+// Authentication preceding the authorization configuration
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
@@ -21,16 +21,16 @@ builder.Services.AddAuthentication(options =>
     options.Audience = builder.Configuration["Auth0:Audience"];
 });
 
-// 2. Adiciona o serviço de autorização
+// Authorization configuration
 builder.Services.AddAuthorization();
 
-// 4. Configura o Banco de Dados SQLite
+// SQLite database configuration
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite("Data Source=app.db"));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// HTTP request pipeline configuration.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

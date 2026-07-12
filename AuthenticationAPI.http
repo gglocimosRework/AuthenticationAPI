@@ -1,84 +1,84 @@
 @AuthenticationAPI_HostAddress = http://localhost:5100
 @Token = eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkQ1aFBtNVRJb01BZDVRSkNncWJOZCJ9.eyJpc3MiOiJodHRwczovL2Rldi1ldXM1ZGh0Y3RyNHZ0bWRvLnVzLmF1dGgwLmNvbS8iLCJzdWIiOiJYYmRUMTRYRUl6ZXk4YnJDNlkyQWtocnRSQm1TQTlYNkBjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9BdXRoZW50aWNhdGlvbi5hcGkiLCJpYXQiOjE3ODM3MTcyMjEsImV4cCI6MTc4MzgwMzYyMSwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiWGJkVDE0WEVJemV5OGJyQzZZMkFraHJ0UkJtU0E5WDYifQ.ZX2cvS0KqouR5CuJd-f1Y-HWMP1E46RZuZO43401Wi9WR-JYXoLxCfDrEu-brkNL2t27zo7W3ndMyZwkBATDM3H8EDnatoeaPxOVW0WCS7BCYDNNBHdXBJoff243vuooG-tqN3SDThEaIc_ecgh9Lt7oyFa6HiuKJSStewByLDYYwxbe8OGgNTaQlEUhZajXrejrTboNJaLsWwb8WJyrz7QxumgB4wYYvkz33eSHLu5uchfYy1yw_uePp1ypLZrk8wAeLiE1m-Kb8HSiidn-4uW_akdU_Z5czdZkVUQdrx1MDHYas1d5SnR-bpINuDSuJHnhL2S-ez4j-50oTKf2pA
 
-### Teste 1: Registrar o usuário no banco
+### Teste 1: Register an user at the database
 POST {{AuthenticationAPI_HostAddress}}/api/users/register
 Content-Type: application/json
 
 {
     "username": "rodrigom",
     "email": "rodrigo@email.com",
-    "password": "SenhaSegura123!"
+    "password": "SafePassword123!"
 }
 
 ###
 
-### Teste 2: Buscar o Perfil (Deve trazer a Bio antiga)
+### Teste 2: Search for the user profile (Token required)
 GET {{AuthenticationAPI_HostAddress}}/api/users/profile
 Authorization: Bearer {{Token}}
 Accept: application/json
 
 ###
 
-### Teste 3: ATUALIZAR a Bio do Perfil (Novo teste conectado ao banco!)
+### Teste 3: Update user profile (Connected to the database, Token required)
 PUT {{AuthenticationAPI_HostAddress}}/api/users/profile
 Authorization: Bearer {{Token}}
 Content-Type: application/json
 
 {
     "fullName": "Rodrigo M.",
-    "bio": "Software Developer em formação | C# & ASP.NET Core Expert!"
+    "bio": "Software Developer in training | C# & ASP.NET Core Expert!"
 }
 
 ### 
 
-### Teste 4: Tentar cadastrar produto SEM TOKEN (Deve dar 401 Unauthorized)
+### Teste 4: Testing the product registration (without a token - should return HTTP 401)
 POST {{AuthenticationAPI_HostAddress}}/api/products
 Content-Type: application/json
 
 {
-    "name": "Hambúrguer Artesanal",
-    "description": "Blend de 180g, queijo cheddar derretido e molho da casa.",
+    "name": "Head cheese burger",
+    "description": "180g blend, melted cheddar cheese, and house sauce. Served with fries.",
     "price": 34.90,
-    "category": "Pratos Principais"
+    "category": "Burgers"
 }
 
 ###
 
-### Teste 5: Cadastrar produto COM TOKEN (Sucesso)
+### Teste 5: Register a new product (with token - should return HTTP 201)
 POST {{AuthenticationAPI_HostAddress}}/api/products
 Authorization: Bearer {{Token}}
 Content-Type: application/json
 
 {
-    "name": "Suco de Laranja Natural",
-    "description": "Copo de 400ml, feito na hora.",
+    "name": "Natural Orange Juice",
+    "description": "400ml freshly squeezed, no added sugar.",
     "price": 9.50,
-    "category": "Bebidas"
+    "category": "Drinks"
 }
 
 ###
 
-### Teste 6: Ver o Cardápio Público (Sem token - Qualquer um acessa)
+### Teste 6: List all products (Without token)
 GET {{AuthenticationAPI_HostAddress}}/api/products
 Accept: application/json
 
 ###
 
-### Teste 7: Atualizar um produto existente (Requer Token e o ID correto na URL)
+### Teste 7: Update an existing product (Requires Token and correct ID in the URL)
 PUT {{AuthenticationAPI_HostAddress}}/api/products/e1bee39c-c39c-482b-a2f4-820784f792d5
 Authorization: Bearer {{Token}}
 Content-Type: application/json
 
 {
-    "name": "Suco de Laranja Especial",
-    "description": "Copo de 500ml com raspas de limão, super refrescante.",
+    "name": "Natural Orange Juice",
+    "description": "400ml freshly squeezed, no added sugar.",
     "price": 12.00,
-    "category": "Bebidas"
+    "category": "Drinks"
 }
 
 ###
 
-### Teste 8: Deletar um produto do cardápio (Requer Token e o ID na URL)
+### Teste 8: Delete a product from the menu (Requires Token and the ID in the URL)
 DELETE {{AuthenticationAPI_HostAddress}}/api/products/e1bee39c-c39c-482b-a2f4-820784f792d5
 Authorization: Bearer {{Token}}

@@ -8,7 +8,7 @@ public static class ProductEndpoints
 {
     public static void MapProductEndpoints(this IEndpointRouteBuilder app)
     {
-        // 1. Rota Pública: Qualquer cliente pode listar o cardápio completo
+        // Public route: Get all available products (GET /api/products)
         app.MapGet("/api/products", async (AppDbContext db) =>
         {
             var products = await db.Products
@@ -22,12 +22,12 @@ public static class ProductEndpoints
         })
         .WithName("GetMenu");
 
-        // 2. Rota Protegida: Apenas administradores/usuários logados podem cadastrar produtos
+        // Private route: Only administrators/logged-in users can register products
         app.MapPost("/api/products", async (CreateProductModel model, AppDbContext db) =>
         {
             if (string.IsNullOrWhiteSpace(model.Name) || model.Price <= 0)
             {
-                return Results.BadRequest(new { message = "Nome do produto e preço válido são obrigatórios." });
+                return Results.BadRequest(new { message = "Product name and valid price are required." });
             }
 
             var newProduct = new Product
@@ -42,29 +42,29 @@ public static class ProductEndpoints
             await db.SaveChangesAsync();
 
             return Results.Created($"/api/products/{newProduct.Id}", new { 
-                message = "Produto adicionado ao cardápio com sucesso!", 
+                message = "Product added to the menu successfully!", 
                 productId = newProduct.Id 
             });
         })
-        .RequireAuthorization() // 🔒 Trancado com Auth0!
+        .RequireAuthorization() // Locked
         .WithName("CreateProduct");
         
-        // 3. Rota Protegida: Atualizar os dados de um produto existente pelo ID
+        // Private route: Update the details of an existing product by ID
         app.MapPut("/api/products/{id}", async (string id, CreateProductModel model, AppDbContext db) =>
         {
             var product = await db.Products.FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
             {
-                return Results.NotFound(new { message = "Produto não encontrado para atualização." });
+                return Results.NotFound(new { message = "Product not found for update." });
             }
 
             if (string.IsNullOrWhiteSpace(model.Name) || model.Price <= 0)
             {
-                return Results.BadRequest(new { message = "Nome inválido e preço maior que zero são obrigatórios." });
+                return Results.BadRequest(new { message = "Invalid product name and valid price are required." });
             }
 
-            // Atualiza os campos do produto com os dados novos
+            // Update the product details with new data from the request model
             product.Name = model.Name;
             product.Description = model.Description;
             product.Price = model.Price;
@@ -72,26 +72,26 @@ public static class ProductEndpoints
 
             await db.SaveChangesAsync();
 
-            return Results.Ok(new { message = "Produto atualizado com sucesso no cardápio!", productId = product.Id });
+            return Results.Ok(new { message = "Product updated successfully!", productId = product.Id });
         })
         .RequireAuthorization()
         .WithName("UpdateProduct");
 
-        // 4. Rota Protegida: Deletar um produto do cardápio pelo ID
+        // Private route: Delete a product from the menu by ID
         app.MapDelete("/api/products/{id}", async (string id, AppDbContext db) =>
         {
             var product = await db.Products.FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
             {
-                return Results.NotFound(new { message = "Produto não encontrado para remoção." });
+                return Results.NotFound(new { message = "Product not found for deletion." });
             }
 
-            // Remove o produto do contexto e salva
+            // Remove the product from the database, also saving the changes to persist the deletion
             db.Products.Remove(product);
             await db.SaveChangesAsync();
 
-            return Results.Ok(new { message = $"Produto '{product.Name}' removido com sucesso do cardápio." });
+            return Results.Ok(new { message = $"Product '{product.Name}' deleted successfully from the menu." });
         })
         .RequireAuthorization()
         .WithName("DeleteProduct");

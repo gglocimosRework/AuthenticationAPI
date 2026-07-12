@@ -1,11 +1,11 @@
-# Pastas de compilação do .NET
+# Files and directories to ignore for a .NET project
 bin/
 obj/
 
-# Arquivo de Banco de Dados Local do SQLite
+# SQLite database files
 *.db
 *.db-shm
 *.db-wal
 
-# Arquivo de configurações locais (caso tenha segredos locais)
+# Possible secrets assurance
 appsettings.Development.json

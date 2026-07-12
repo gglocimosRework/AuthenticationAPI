@@ -9,34 +9,34 @@ public static class UserEndpoints
 {
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
     {
-        // 1. Rota Pública: Registrar um usuário real no banco
+        // 1. Public route: User Registration (POST /api/users/register)
         app.MapPost("/api/users/register", async (RegisterModel model, AppDbContext db) =>
         {
             var userExists = await db.Users.AnyAsync(u => u.Email == model.Email);
             if (userExists)
             {
-                return Results.BadRequest(new { message = "Este e-mail já está cadastrado." });
+                return Results.BadRequest(new { message = "This email is already registered." });
             }
 
             var newUser = new User
             {
                 Username = model.Username,
                 Email = model.Email,
-                Bio = "Olá! Eu sou um novo usuário."
+                Bio = "Hello! I am a new user."
             };
 
             db.Users.Add(newUser);
             await db.SaveChangesAsync();
 
-            return Results.Ok(new { message = $"Usuário {newUser.Username} registrado com sucesso no banco de dados!" });
+            return Results.Ok(new { message = $"User {newUser.Username} registered successfully in the database!" });
 })
         .WithName("RegisterUser");
 
-        // 2. Criação ÚNICA do grupo protegido
+        // 2. Public route: User Login (POST /api/users/login)
         var userProtectedGroup = app.MapGroup("/api/users")
                                     .RequireAuthorization();
 
-        // 3. Rota Privada: Buscar o perfil
+        // 3. Private route: Get user profile (GET /api/users/profile)
         userProtectedGroup.MapGet("/profile", async (ClaimsPrincipal userPrincipal, AppDbContext db) =>
         {
             var userEmail = userPrincipal.FindFirst(ClaimTypes.Email)?.Value 
@@ -59,21 +59,21 @@ public static class UserEndpoints
         })
         .WithName("GetUserProfile");
 
-        // 4. Rota Privada: Atualizar a biografia
+        // 4. Private route: Update user profile (PUT /api/users/profile)
         userProtectedGroup.MapPut("/profile", async (UpdateProfileModel model, AppDbContext db) =>
         {
             var user = await db.Users.FirstOrDefaultAsync();
 
             if (user == null)
             {
-                return Results.NotFound(new { message = "Usuário não encontrado para atualizar." });
+                return Results.NotFound(new { message = "User not found for update." });
             }
 
             user.Bio = model.Bio;
             await db.SaveChangesAsync();
 
             return Results.Ok(new { 
-                message = "Profile updated successfully no banco de dados!", 
+                message = "Profile updated successfully!", 
                 updatedBio = user.Bio 
             });
         })
